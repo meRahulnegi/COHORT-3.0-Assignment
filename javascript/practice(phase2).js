@@ -716,7 +716,7 @@ console.log(toppers);*/
 //in notes
 
                                               ///OBJECTS
-//Q1->Create object for a student.                                              
+/*//Q1->Create object for a student.                                              
 let student ={
     Name:"Rahul Negi",
     Course:"BTech CSE",
@@ -798,4 +798,135 @@ let mergedObject={
   ...student,
   ...Class
 };
-console.log(mergedObject);
+console.log(mergedObject);*/
+
+ 
+                                                         //Advanced Objects+ Real Logic
+//Q1->Use Object.keys() on object.                                                         
+let student={
+    Name:"Raj",
+    course:"BCA",
+    age:20,
+    Email:"dbby@gmail.com"
+}
+
+console.log(Object.keys(student));
+
+//Q2->Use Object.values().
+console.log(Object.values(student));
+
+//Q3->Use Object.entries()
+console.log(Object.entries(student));
+
+//Q4->Loop through object using for...in.
+for(let key in student){
+    console.log(key,':',student[key]);
+}
+
+//Q5->Freeze an object and test modification.
+/*Object.freeze(student);
+student.Name="Rahul";
+console.log(student);*/
+
+//Q6->Seal an object and test modification.
+/*Object.seal(student);
+student.Name="Rahul";
+student.percentage=80;
+console.log(student);*/
+
+//Q7->Create array of objects for users.
+const users = [
+  {
+    id: 1,
+    name: "Bilal Ahmad",
+    email: "bilal@example.com",
+    age: 20
+  },
+  {
+    id: 2,
+    name: "Aman Sharma",
+    email: "aman@example.com",
+    age: 21
+  },
+  {
+    id: 3,
+    name: "Priya Singh",
+    email: "priya@example.com",
+    age: 22
+  }
+];
+
+console.log(users);
+
+//Q8->Find user with highest age.
+const oldestUser= users.reduce((acc,curr)=>{
+    return curr.age>acc.age ? curr:acc;
+});
+
+console.log(oldestUser);
+
+//Q9->Build a mini TODO app using arrays + objects.
+let todos=[];
+
+function addTodo(task){
+    todos.push({id:todos.length+1,task:task,completed:false});
+}
+
+function completeTodo(id){
+    let todo=todos.find(t=>t.id===id);
+    if(todo){
+        todo.done=true;
+    }
+}
+
+function deleteTodo(id){
+    todos=todos.filter(t=>t.id!==id);
+}
+
+function showTodos(){
+    todos.forEach(t=>{
+        console.log(`${t.id}. [${t.done?"x":" "}] ${t.task}`);
+    });
+}
+
+addTodo("Buy groceries");
+addTodo("Clean the house");
+completeTodo(1);
+showTodos();
+
+/*Q10 ->Build a shopping cart system with:
+add item
+remove item
+calculate total
+quantity update*/
+
+let cart=[];
+
+function addItem(name,price,quantity=1){
+    let existing=cart.find(item=>item.name===name);
+    if(existing){
+        existing.quantity+=quantity;
+    }else{
+        cart.push({name,price,quantity});
+    }
+}
+
+function removeItem(){
+    cart=cart.filter(item => item.name !== name);
+}
+
+function getTotal(){
+    return cart.reduce((Sum,item)=> Sum +item.price*item.quantity,0);
+}
+
+function showCart(){
+    cart.forEach(item =>{
+        console.log(`${item.name} X ${item.quantity} = RS.${item.price*item.quantity}`);
+    });
+    console.log(`Total: RS.${getTotal()}`);
+}
+
+addItem("Apple",10,2);
+addItem("Banana",5,3);
+addItem("Apple",10,1);
+showCart();
