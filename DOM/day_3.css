@@ -1,0 +1,28 @@
+*{
+    padding:0%;
+    margin: 0%;
+    box-sizing: border-box;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+
+}
+
+
+.bigbox{
+    height:60%;;
+    width:80%;
+    background-color:yellow;
+    border-radius:30px ;
+    padding: 20px;
+    gap:20px;
+    display:flex;
+}
+
+.box{
+    height:40%;
+    width:30%;
+    background-color: red;
+}
